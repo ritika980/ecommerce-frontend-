@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>ecommerce - preview</title>
+    <style>
+      body{font-family:Arial,Helvetica,sans-serif;margin:0}
+      nav{padding:1rem;background:#2575fc;color:white;display:flex;justify-content:space-between}
+      .products{display:flex;flex-wrap:wrap;justify-content:center;margin-top:2rem}
+      .card{border:1px solid #ccc;padding:1rem;margin:1rem;border-radius:10px;width:200px;text-align:center}
+      .card img{width:100%;border-radius:10px}
+      .btn{padding:0.5rem;background:#6a11cb;color:white;border:none;border-radius:5px;cursor:pointer}
+    </style>
+  </head>
+  <body>
+    <!-- preview header removed to avoid duplicate header when app renders Navbar -->
+    <div class="products" id="products"></div>
+
+    <script>
+      const products = [
+        { id: 1, name: 'T-shirt', price: 20, image: 'https://via.placeholder.com/200' },
+        { id: 2, name: 'Shoes', price: 50, image: 'https://via.placeholder.com/200' },
+        { id: 3, name: 'Bag', price: 30, image: 'https://via.placeholder.com/200' },
+      ];
+
+      const productsEl = document.getElementById('products');
+      let cart = [];
+
+      function render() {
+        productsEl.innerHTML = '';
+        products.forEach(product => {
+          const card = document.createElement('div');
+          card.className = 'card';
+          card.innerHTML = `
+            <img src="${product.image}" alt="${product.name}" />
+            <h3>${product.name}</h3>
+            <p>$${product.price}</p>
+            <button class="btn">Add to Cart</button>
+          `;
+          const btn = card.querySelector('button');
+          btn.addEventListener('click', () => {
+            cart.push(product);
+            document.getElementById('cart-count').textContent = 'Cart Items: ' + cart.length;
+          });
+          productsEl.appendChild(card);
+        });
+      }
+
+      render();
+    </script>
+  </body>
+</html>
